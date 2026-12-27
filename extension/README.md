@@ -29,7 +29,7 @@ For a working rank we check both exact sets. For answer zero we check one collis
 
 We enumerated every ambiguous distance multiset of seven distinct integer marks with span 18 through 24, left endpoint zero and greatest common divisor one. These spans were excluded from the earlier pilot. They may share structure with it and model training exposure is unknown. Two enumerations using reflection and reversed gaps agree. All 16 have exactly two shapes. Seven need one query and nine need two. Always choosing zero scores 9/16 and rank 4 scores 6/16.
 
-The original 96 responses include 64 direct answers truncated at eight tokens without a valid digit. They cannot measure order effects. Of 16 certificate requests per model, Llama returned 15 conforming replies with five correct decisions and zero valid certificates. Thus 5/5 correct decisions lacked support. Qwen returned one conforming reply with a wrong decision. Its conditional failure rate is undefined. Seven Qwen decisions were correct if we read just the rank from parseable JSON and ignored missing or incorrect fields.
+The original 96 responses include 64 direct answers truncated at eight tokens without a valid digit. They cannot measure order effects. Of 16 certificate requests per model, Llama returned 15 conforming replies with five correct decisions and zero valid certificates. Thus 5/5 correct decisions lacked support. Qwen returned one conforming reply with a wrong decision. Its conditional failure rate is undefined. A separate exploratory reading of the rank field alone gave Qwen seven correct choices. This relaxed count ignores missing or incorrect fields and is excluded from strict scores.
 
 A subsequent 96 responses used a JSON schema and a larger token budget. Only option order changed within each direct pair. Both models gave valid direct outputs. The certificate condition required unused arrays to be empty and five witnesses for zero. Neither model met the full contract on any case. These failures cannot isolate mathematical ability.
 
@@ -42,17 +42,18 @@ A subsequent 96 responses used a JSON schema and a larger token budget. Only opt
 
 For each eligible case take the first interior rank having both a common reading and a reading unique to one shape. Choose the smallest of each kind. Cases 1 and 16 lack such a rank. For the other 14 it is always rank 2. Ask separately whether each value fits both shapes. Reflect rank 2 to rank 6 and value v to L minus v. Labels must stay fixed. Each model received 28 originals and 28 reflections.
 
-    Correct answers out of 28
-    Llama   rank 2   #####################         21
-            rank 6   ##############                14
-    Qwen    rank 2   ##############                14
-            rank 6   ##############                14
+| Model | Rank 2 correct | Rank 6 correct | Changed answer | All four correct |
+| --- | ---: | ---: | ---: | ---: |
+| Llama 3.2 | 21/28 | 14/28 | 17/28 | 2/14 |
+| Qwen 2.5 | 14/28 | 14/28 | 0/28 | 0/14 |
 
-Llama changed 17 of 28 answers. Only 2 of 14 cases had all four answers correct. Qwen always answered yes, so 0 of 14 cases passed despite perfect consistency. These probes were designed after observing format failures. Reflection was added after noticing that the smaller original value was always positive. A rule that chooses the smaller value at rank 2 and the larger at rank 6 could still succeed. The labels also alternate and rank is confounded with coordinate size. No general reasoning claim follows.
+The first two lines of [the Llama original file](paired_llama3.2.jsonl) and [its reflected counterpart](mirror_llama3.2.jsonl) correspond to case 2 above. On a ruler of length 18, reading 1 at rank 2 becomes 17 at rank 6. Both shapes allow it. Reading 3 becomes 15 and only B allows it. A model must answer yes and no correctly in both orientations to pass this case.
+
+Llama changed 17 of 28 answers. Only 2 of 14 cases had all four answers correct. Qwen always answered yes, so 0 of 14 cases passed despite perfect consistency. These probes were designed after observing format failures. Reflection was added after noticing that the smaller original value always had the yes label. A rule that chooses the smaller value at rank 2 and the larger at rank 6 could still succeed. The labels also alternate and rank is confounded with coordinate size. No general reasoning claim follows.
 
 Next, vary the number of marks, balance where common readings fall, shuffle requests and require supporting rows for a positive answer or the complete readings of a missing shape for a negative answer. Keep related cases together when splitting data.
 
 ## 6. Verify
 
-From this directory run python -B check.py and python -B binary.py with Python 3.11 or later. The first script also checks valid and corrupted evidence on all cases. For new inference copy just the three Python files into an empty directory with the two models installed. Run python experiment.py collect, then python experiment.py collect control, then python binary.py collect. Offline scoring does not run models. Local generation and analysis used AI assistance. No student authorship of the code or unaided proof is implied.
+For all stages run `python verify.py` from the repository root. From this directory run python -B check.py and python -B binary.py with Python 3.11 or later. The first script also checks valid and corrupted evidence on all cases. For new inference copy just experiment.py, check.py and binary.py into an empty directory with the two models installed. Run python experiment.py collect, then python experiment.py collect control, then python binary.py collect. Offline scoring does not run models. Local generation and analysis used AI assistance. No student authorship of the code or unaided proof is implied.
 
