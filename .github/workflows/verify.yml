@@ -15,3 +15,7 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           sudo unshare --net -- runuser -u "$(id -un)" -- /usr/bin/python3 -I audit.py
+          cd extension
+          sha256sum -c SHA256SUMS
+          sudo unshare --net -- runuser -u "$(id -un)" -- /usr/bin/python3 -B check.py
+          sudo unshare --net -- runuser -u "$(id -un)" -- /usr/bin/python3 -B binary.py

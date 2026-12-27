@@ -2,6 +2,8 @@
 
 A small study of whether a language model can ask for enough information to distinguish two possible shapes. Inspired by the turnpike problem and Gary Bloom's [1977 counterexample](https://doi.org/10.1016/0097-3165(77)90013-9). This is an independent exploratory exercise, with no affiliation or endorsement from MathDB or Caltech.
 
+[Reflection experiment, proof and scoring records](extension/README.md)
+
 ## Try it first
 
 Seven marks lie on a line. You have the sorted distances between every pair, including repeats, but the pair labels are missing. You can ask for one coordinate, counting from the leftmost mark at zero. Reflections count as the same shape, and either orientation is possible. Which rank, if any, guarantees identification?
